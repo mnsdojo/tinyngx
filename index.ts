@@ -1,11 +1,16 @@
 import { loadConfig, type Config } from "./config";
+import { watch } from "fs";
+
 
 class TinyNgx {
   config!: Config;
   private currentIndex = 0;
 
   private async init() {
-    this.config = await loadConfig("./tinyngx.json");
+      this.config = await loadConfig("./tinyngx.json");
+    watch("./tinyngx.json", async () => {
+      this.config = await loadConfig("./tinyngx.json");
+    });
   }
 
   private getClientIp(req: Request) {
